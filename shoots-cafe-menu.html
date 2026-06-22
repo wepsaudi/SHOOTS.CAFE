@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoots Cafe — المنيو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e8e8e8;
+      --text: #111111;
+      --muted: #888888;
+      --accent: #c8922a;
+      --accent-light: #fdf3e0;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout wrapper ── */
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--surface);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,.08);
+      position: relative;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 52px 24px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .logo {
+      width: 76px; height: 76px;
+      background: var(--text);
+      color: var(--surface);
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    }
+
+    .logo svg { width: 36px; height: 36px; }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+
+    /* ── Sticky nav ── */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .nav {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f0f0f0;
+      color: var(--muted);
+      transition: background .15s, color .15s, transform .1s;
+      flex-shrink: 0;
+    }
+    .nav-btn:active { transform: scale(.96); }
+    .nav-btn.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    /* ── Sections ── */
+    .section {
+      padding: 28px 0 0;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0 20px 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .items-list { display: flex; flex-direction: column; }
+
+    /* ── Item row ── */
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      transition: background .1s;
+    }
+    .item:last-child { border-bottom: none; }
+    .item:active { background: #f8f8f8; }
+
+    .item-name {
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .item-price {
+      font-size: .9375rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-price span {
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    /* Special badge */
+    .badge {
+      display: inline-block;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 32px 20px 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+        <line x1="6" x2="6" y1="2" y2="4"/>
+        <line x1="10" x2="10" y1="2" y2="4"/>
+        <line x1="14" x2="14" y1="2" y2="4"/>
+      </svg>
+    </div>
+    <h1>Shoots Cafe</h1>
+    <p>المنيو الرقمي</p>
+  </div>
+
+  <!-- Sticky Category Nav -->
+  <div class="nav-wrap">
+    <div class="nav" id="nav"></div>
+  </div>
+
+  <!-- Menu Sections -->
+  <div id="menu"></div>
+
+  <div class="footer">
+    <strong>Shoots Cafe</strong><br/>
+    أسعار بالجنيه المصري — شكراً لزيارتكم
+  </div>
+
+</div>
+
+<script>
+const MENU = [
+  {
+    id: "tea", name: "شاي",
+    items: [
+      { name: "شاي", price: 25 },
+      { name: "شاي أخضر", price: 30 },
+      { name: "شاي حليب", price: 50 },
+      { name: "نعناع", price: 30 },
+      { name: "ينسون", price: 30 },
+      { name: "كركديه", price: 30 },
+      { name: "جنزبيل سادة", price: 30 },
+      { name: "جنزبيل حليب", price: 55 },
+      { name: "قرفة سادة", price: 30 },
+      { name: "قرفة حليب", price: 55 },
+      { name: "هوت سيدر", price: 60 },
+    ]
+  },
+  {
+    id: "caffeine", name: "الكافيين",
+    items: [
+      { name: "تركي سنجل", price: 35 },
+      { name: "تركي دبل", price: 50 },
+      { name: "تركي فرنساوي", price: 55 },
+      { name: "تركي بندق", price: 60 },
+      { name: "تركي نوتيلا", price: 60 },
+      { name: "نسكافيه", price: 70 },
+      { name: "فلات وايت", price: 70, badge: "الأكثر طلباً" },
+      { name: "ميكاتو", price: 75 },
+      { name: "كورتادو", price: 75 },
+      { name: "إسبريسو سنجل", price: 45 },
+      { name: "إسبريسو دبل", price: 60 },
+      { name: "كابتشينو كلاسيك", price: 60 },
+      { name: "كابتشينو فانيليا", price: 70 },
+      { name: "كابتشينو كاراميل", price: 70 },
+      { name: "كابتشينو بندق", price: 75 },
+      { name: "لاتيه كلاسيك", price: 70 },
+      { name: "لاتيه كاراميل", price: 75 },
+      { name: "لاتيه فانيليا", price: 75 },
+      { name: "لاتيه بندق", price: 80 },
+      { name: "هوت ماتشا", price: 90 },
+      { name: "هوت موكا", price: 80 },
+      { name: "هوت شوكلت", price: 70 },
+      { name: "هوت أوريو", price: 90 },
+      { name: "هوت أوريو إكسترا", price: 100 },
+      { name: "هوت نوتيلا", price: 100 },
+      { name: "هوت لوتس", price: 120 },
+      { name: "هوت وايت شوكلت", price: 110 },
+      { name: "هوت ميكس شوكلت", price: 130 },
+    ]
+  },
+  {
+    id: "smoothie", name: "الاسموذي",
+    items: [
+      { name: "اسموذي مانجا", price: 80 },
+      { name: "اسموذي فراولة", price: 80 },
+      { name: "اسموذي جوافة", price: 70 },
+      { name: "اسموذي كيوى", price: 100 },
+      { name: "اسموذي بطيخ", price: 100 },
+      { name: "اسموذي بلوبيري", price: 110 },
+      { name: "اسموذي ميكس بيرى", price: 120 },
+      { name: "اسموذي اناناس", price: 100 },
+      { name: "اسموذي كولا", price: 100 },
+      { name: "اسموذي ليمون", price: 80 },
+      { name: "اسموذي ليمون نعناع", price: 90 },
+      { name: "اسموذي خوخ", price: 80 },
+      { name: "اسموذي ريدبول", price: 130 },
+    ]
+  },
+  {
+    id: "mixes", name: "المكسات",
+    items: [
+      { name: "مانجا خوخ", price: 80 },
+      { name: "بطيخ نعناع", price: 90 },
+      { name: "مانجا كيوى", price: 100 },
+      { name: "كيوى فراولة", price: 100 },
+      { name: "جوافة حليب", price: 80 },
+      { name: "بينا كولا", price: 100 },
+    ]
+  },
+  {
+    id: "iced", name: "أيس كوفي",
+    items: [
+      { name: "أيس كوفي كلاسيك", price: 70, badge: "الأكثر طلباً" },
+      { name: "أيس كوفي فانيليا", price: 80 },
+      { name: "أيس كوفي كاراميل", price: 80 },
+      { name: "أيس كوفي فراولة", price: 80 },
+      { name: "أيس ماتشا", price: 100 },
+      { name: "أيس سبانش لاتيه", price: 100 },
+    ]
+  },
+  {
+    id: "soda", name: "الصودا",
+    items: [
+      { name: "موهيتو كلاسيك", price: 70 },
+      { name: "موهيتو ليمون نعناع", price: 80 },
+      { name: "صن شاين", price: 90 },
+      { name: "موهيتو فليفر خوخ / مانجا / بطيخ", price: 90 },
+      { name: "موهيتو فليفر بلوبيري / ميكس بيري / اناناس", price: 100 },
+      { name: "ريدبل ميكس طاقة", price: 130 },
+      { name: "توست فليفر", price: 70 },
+      { name: "بيبسي / سفن", price: 40 },
+      { name: "فيروز / فيروز كولا", price: 45 },
+      { name: "بيريل", price: 50 },
+      { name: "ريدبل", price: 100 },
+      { name: "تويست", price: 40 },
+      { name: "تويست توت", price: 40 },
+      { name: "ميراندا", price: 40 },
+      { name: "فيوري", price: 45 },
+    ]
+  },
+  {
+    id: "milkshake", name: "الميلك شيك",
+    items: [
+      { name: "ميلك شيك مانجا", price: 90 },
+      { name: "ميلك شيك فراولة", price: 90 },
+      { name: "ميلك شيك شوكلات", price: 90 },
+      { name: "ميلك شيك فانيليا", price: 80 },
+      { name: "ميلك شيك أوريو", price: 100 },
+      { name: "ميلك شيك بوريو", price: 100 },
+      { name: "ميلك شيك لوتس", price: 110 },
+      { name: "ميلك شيك بلوبيرى", price: 110 },
+      { name: "ميلك شيك ميكس بيرى", price: 120 },
+      { name: "ميلك شيك بيستاشيو", price: 120 },
+      { name: "ميلك شيك نوتيلا", price: 110 },
+      { name: "ميلك شيك ميكس شوكلات", price: 130 },
+    ]
+  },
+  {
+    id: "fresh", name: "الفريشات",
+    items: [
+      { name: "مانجا", price: 80 },
+      { name: "جوافة", price: 70 },
+      { name: "بطيخ", price: 85 },
+      { name: "فراولة", price: 80 },
+      { name: "كيوى", price: 100 },
+      { name: "عصير برتقال", price: 75 },
+      { name: "موز حليب", price: 80 },
+      { name: "ليمون", price: 70 },
+      { name: "ليمون نعناع", price: 80 },
+      { name: "فخفخينا فلويردا", price: 90 },
+      { name: "فورت سلط", price: 120 },
+      { name: "فراوتي سلط", price: 150 },
+    ]
+  },
+  {
+    id: "sahlab", name: "السحلب",
+    items: [
+      { name: "سحلب سادة", price: 65 },
+      { name: "سحلب مكسرات", price: 75 },
+      { name: "سحلب فواكه", price: 85 },
+      { name: "سحلب SHOOTS", price: 100, badge: "مميز" },
+    ]
+  },
+  {
+    id: "avocado", name: "الأفوكادو",
+    items: [
+      { name: "أفوكادو عسل", price: 110 },
+      { name: "أفوكادو مكسرات", price: 120 },
+      { name: "أفوكادو مانجا", price: 130 },
+      { name: "أفوكادو فراولة", price: 130 },
+      { name: "أفوكادو كيوى", price: 170 },
+      { name: "أفوكادو SHOOTS", price: 200, badge: "مميز" },
+    ]
+  },
+  {
+    id: "yogurt", name: "الزبادي",
+    items: [
+      { name: "زبادي سادة", price: 70 },
+      { name: "زبادي عسل", price: 80 },
+      { name: "زبادي مانجا", price: 90 },
+      { name: "زبادي فراولة", price: 90 },
+      { name: "زبادي بلوبيرى", price: 100 },
+      { name: "زبادي ميكس بيرى", price: 120 },
+      { name: "زبادي كيوى", price: 120 },
+      { name: "زبادي SHOOTS", price: 140, badge: "مميز" },
+    ]
+  },
+  {
+    id: "frappe", name: "الفرابيه",
+    items: [
+      { name: "فرابيه كلاسيك", price: 80 },
+      { name: "فرابيه فانيليا", price: 90 },
+      { name: "فرابيه شوكلت", price: 90 },
+      { name: "فرابيه كاراميل", price: 90 },
+      { name: "فرابيه فراولة", price: 90 },
+      { name: "فرابيه بلوبيرى", price: 100 },
+      { name: "فرابيه لوتس", price: 110 },
+      { name: "فرابيه ميكس شوكلت", price: 130 },
+    ]
+  },
+  {
+    id: "sweets", name: "الحلويات والطواجن",
+    items: [
+      { name: "مولتن كيك", price: 100, badge: "الأكثر طلباً" },
+      { name: "تشيز كيك", price: 90 },
+      { name: "طاجن نوتيلا", price: 70 },
+      { name: "طاجن لوتس", price: 80 },
+      { name: "طاجن بيستاشيو", price: 90 },
+      { name: "هاني كيك", price: 70 },
+      { name: "وافل نوتيلا", price: 80 },
+      { name: "وافل وايت", price: 80 },
+      { name: "وافل لوتس", price: 90 },
+      { name: "وافل فراولة", price: 70 },
+      { name: "وافل كاراميل", price: 70 },
+      { name: "وافل ميكس", price: 110 },
+      { name: "وافل SHOOTS", price: 150, badge: "مميز" },
+      { name: "طاجن SHOOTS", price: 150, badge: "مميز" },
+      { name: "فته وافل", price: 130 },
+    ]
+  },
+  {
+    id: "shisha", name: "الشيشه",
+    items: [
+      { name: "فواكه", price: 150 },
+      { name: "ايس", price: 180 },
+      { name: "قص", price: 25 },
+      { name: "سلوم", price: 25 },
+    ]
+  },
+  {
+    id: "plates", name: "الاطباق",
+    items: [
+      { name: "طبق تسالي", price: 60 },
+      { name: "طبق فواكه", price: 60 },
+    ]
+  },
+];
+
+// Build Nav
+const nav = document.getElementById('nav');
+const menuEl = document.getElementById('menu');
+
+MENU.forEach((cat, i) => {
+  // Nav button
+  const btn = document.createElement('button');
+  btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = cat.name;
+  btn.dataset.id = cat.id;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sec-' + cat.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  nav.appendChild(btn);
+
+  // Section
+  const section = document.createElement('div');
+  section.className = 'section';
+  section.id = 'sec-' + cat.id;
+
+  const title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = cat.name;
+  section.appendChild(title);
+
+  const list = document.createElement('div');
+  list.className = 'items-list';
+
+  cat.items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const nameWrap = document.createElement('div');
+    const name = document.createElement('div');
+    name.className = 'item-name';
+    name.textContent = item.name;
+    nameWrap.appendChild(name);
+
+    if (item.badge) {
+      const badge = document.createElement('div');
+      badge.className = 'badge';
+      badge.textContent = item.badge;
+      nameWrap.appendChild(badge);
+    }
+
+    const priceEl = document.createElement('div');
+    priceEl.className = 'item-price';
+    priceEl.innerHTML = item.price + ' <span>ج.م</span>';
+
+    row.appendChild(nameWrap);
+    row.appendChild(priceEl);
+    list.appendChild(row);
+  });
+
+  section.appendChild(list);
+  menuEl.appendChild(section);
+});
+
+// Highlight active nav on scroll
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id.replace('sec-', '');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.id === id);
+      });
+      // Scroll active nav button into view
+      const activeBtn = nav.querySelector(`.nav-btn[data-id="${id}"]`);
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
